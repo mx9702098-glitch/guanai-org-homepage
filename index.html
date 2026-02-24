@@ -1,0 +1,844 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>美好阳光公益基金会 - 机构主页</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: 'Noto Sans SC', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+            background: #FFFBF7;
+            color: #333;
+        }
+
+        .container {
+            max-width: 428px;
+            margin: 0 auto;
+            background: #FFFBF7;
+            min-height: 100vh;
+        }
+
+        .header {
+            position: relative;
+            height: 288px;
+            background: linear-gradient(to bottom, #FFD8A8, #FFFBF7);
+            overflow: hidden;
+        }
+
+        .sun-icon {
+            position: absolute;
+            top: 40px;
+            right: 40px;
+            opacity: 0.3;
+            animation: pulse 2s infinite;
+        }
+
+        @keyframes pulse {
+            0%, 100% { opacity: 0.3; }
+            50% { opacity: 0.6; }
+        }
+
+        .wave {
+            position: absolute;
+            bottom: 0;
+            width: 100%;
+        }
+
+        .card {
+            background: white;
+            border-radius: 40px;
+            padding: 28px;
+            box-shadow: 0 20px 40px rgba(251, 146, 60, 0.1);
+            border: 1px solid rgba(251, 146, 60, 0.05);
+        }
+
+        .logo {
+            width: 64px;
+            height: 64px;
+            border-radius: 16px;
+            border: 3px solid white;
+            box-shadow: 0 8px 16px rgba(0, 0, 0, 0.1);
+            margin-top: -48px;
+        }
+
+        .tab-button {
+            padding: 8px 0;
+            border: none;
+            background: none;
+            font-weight: bold;
+            font-size: 14px;
+            cursor: pointer;
+            transition: all 0.3s;
+            color: #999;
+            position: relative;
+        }
+
+        .tab-button.active {
+            color: #333;
+        }
+
+        .tab-button.active::after {
+            content: '';
+            position: absolute;
+            bottom: -8px;
+            left: 0;
+            right: 0;
+            height: 4px;
+            background: #FF9900;
+            border-radius: 2px;
+        }
+
+        .activity-card {
+            background: white;
+            border-radius: 32px;
+            overflow: hidden;
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.05);
+            border: 1px solid #f0f0f0;
+            transition: all 0.3s;
+            cursor: pointer;
+        }
+
+        .activity-card:hover {
+            box-shadow: 0 8px 20px rgba(0, 0, 0, 0.1);
+        }
+
+        .activity-image {
+            width: 100%;
+            height: 192px;
+            object-fit: cover;
+            display: block;
+        }
+
+        .activity-content {
+            padding: 20px;
+        }
+
+        .donor-card {
+            background: white;
+            border-radius: 28px;
+            padding: 20px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            box-shadow: 0 2px 8px rgba(0, 0, 0, 0.05);
+            border: 1px solid #f0f0f0;
+            margin-bottom: 16px;
+        }
+
+        .donor-logo {
+            width: 56px;
+            height: 56px;
+            border-radius: 16px;
+            background: #FFFBF7;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin-right: 16px;
+            border: 1px solid #FFE8D6;
+        }
+
+        .comment-card {
+            background: white;
+            border-radius: 28px;
+            padding: 24px;
+            box-shadow: 0 2px 8px rgba(0, 0, 0, 0.05);
+            border: 1px solid #f0f0f0;
+            margin-bottom: 24px;
+        }
+
+        .button-group {
+            position: fixed;
+            bottom: 24px;
+            left: 20px;
+            right: 20px;
+            max-width: 388px;
+            margin: 0 auto;
+            background: rgba(255, 255, 255, 0.9);
+            backdrop-filter: blur(16px);
+            border-radius: 32px;
+            padding: 12px;
+            box-shadow: 0 16px 32px rgba(251, 146, 60, 0.2);
+            border: 1px solid white;
+            display: flex;
+            gap: 12px;
+            z-index: 40;
+            justify-content: center;
+        }
+
+        .btn-icon {
+            width: 56px;
+            height: 56px;
+            border-radius: 24px;
+            border: none;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transition: all 0.3s;
+            font-size: 20px;
+            flex-shrink: 0;
+        }
+
+        .btn-icon.like {
+            background: #f5f5f5;
+            color: #999;
+        }
+
+        .btn-icon.like.active {
+            background: #FEE8E8;
+            color: #FF4444;
+            border: 1px solid #FFD6D6;
+        }
+
+        .btn-primary {
+            flex: 1;
+            height: 56px;
+            background: #222;
+            color: white;
+            border: none;
+            border-radius: 24px;
+            font-weight: bold;
+            cursor: pointer;
+            transition: all 0.3s;
+        }
+
+        .btn-primary:hover {
+            background: #000;
+        }
+
+        .btn-icon.phone {
+            background: #FF9900;
+            color: white;
+            flex-shrink: 0;
+        }
+
+        .btn-icon.phone:hover {
+            background: #FF8800;
+        }
+
+        .modal {
+            display: none;
+            position: fixed;
+            inset: 0;
+            background: rgba(0, 0, 0, 0.6);
+            z-index: 50;
+            backdrop-filter: blur(4px);
+        }
+
+        .modal.show {
+            display: flex;
+            align-items: flex-end;
+            justify-content: center;
+            padding-bottom: 48px;
+        }
+
+        .modal-content {
+            background: white;
+            border-radius: 48px;
+            width: calc(100% - 32px);
+            max-width: 428px;
+            padding: 40px;
+            box-shadow: 0 32px 64px rgba(0, 0, 0, 0.15);
+            animation: slideUp 0.5s ease-out;
+        }
+
+        @keyframes slideUp {
+            from {
+                transform: translateY(100%);
+                opacity: 0;
+            }
+            to {
+                transform: translateY(0);
+                opacity: 1;
+            }
+        }
+
+        .modal-header {
+            text-align: center;
+            margin-bottom: 32px;
+        }
+
+        .modal-divider {
+            width: 64px;
+            height: 6px;
+            background: #e0e0e0;
+            border-radius: 3px;
+            margin: 0 auto 32px;
+        }
+
+        .form-group {
+            position: relative;
+            margin-bottom: 24px;
+        }
+
+        .form-label {
+            position: absolute;
+            top: -8px;
+            left: 16px;
+            background: white;
+            padding: 0 4px;
+            font-size: 10px;
+            font-weight: bold;
+            color: #FF9900;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+        }
+
+        .form-input {
+            width: 100%;
+            background: #f5f5f5;
+            border: 2px solid #f5f5f5;
+            border-radius: 16px;
+            padding: 16px 20px;
+            font-size: 14px;
+            font-weight: bold;
+            outline: none;
+            transition: all 0.3s;
+        }
+
+        .form-input:focus {
+            border-color: #FFE8D6;
+            background: white;
+        }
+
+        .form-input::placeholder {
+            color: #ccc;
+        }
+
+        .modal-buttons {
+            display: flex;
+            gap: 16px;
+            margin-top: 40px;
+        }
+
+        .modal-buttons button {
+            border: none;
+            border-radius: 24px;
+            padding: 16px;
+            font-weight: bold;
+            cursor: pointer;
+            transition: all 0.3s;
+            font-size: 14px;
+        }
+
+        .modal-buttons .cancel {
+            flex: 1;
+            background: none;
+            color: #999;
+        }
+
+        .modal-buttons .cancel:hover {
+            color: #666;
+        }
+
+        .modal-buttons .submit {
+            flex: 2.5;
+            background: #FF9900;
+            color: white;
+            box-shadow: 0 12px 24px rgba(255, 153, 0, 0.3);
+        }
+
+        .modal-buttons .submit:hover {
+            background: #FF8800;
+        }
+
+        .success-icon {
+            width: 64px;
+            height: 64px;
+            background: #E8F5E9;
+            border-radius: 50%;
+            margin: 0 auto 16px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 32px;
+        }
+
+        .tab-content {
+            padding-bottom: 40px;
+        }
+
+        .tab-content > * {
+            margin-bottom: 20px;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <!-- Header -->
+        <div class="header">
+            <div class="sun-icon">☀️</div>
+            <div style="position: absolute; top: 24px; left: 24px; right: 24px; display: flex; justify-content: space-between; align-items: center; z-index: 20;">
+                <div style="background: rgba(255, 255, 255, 0.4); backdrop-filter: blur(12px); padding: 6px 12px; border-radius: 999px; display: flex; align-items: center; gap: 4px; border: 1px solid rgba(255, 255, 255, 0.2); font-size: 10px; font-weight: bold; color: #993300;">
+                    😊 传递善意中...
+                </div>
+                <button onclick="alert('分享功能')" style="padding: 10px; background: rgba(255, 255, 255, 0.6); backdrop-filter: blur(12px); border-radius: 50%; border: none; cursor: pointer; font-size: 18px;">↗️</button>
+            </div>
+            <svg class="wave" viewBox="0 0 1440 320" xmlns="http://www.w3.org/2000/svg">
+                <path fill="#FFFBF7" d="M0,160L48,176C96,192,192,224,288,224C384,224,480,192,576,165.3C672,139,768,117,864,128C960,139,1056,181,1152,197.3C1248,213,1344,203,1392,197.3L1440,192L1440,320L1392,320C1344,320,1248,320,1152,320C1056,320,960,320,864,320C768,320,672,320,576,320C480,320,384,320,288,320C192,320,96,320,48,320L0,320Z"></path>
+            </svg>
+        </div>
+
+        <!-- Institution Card -->
+        <div style="position: relative; margin-top: -144px; padding: 0 20px; z-index: 10;">
+            <div class="card">
+                <div style="display: flex; justify-content: space-between; align-items: flex-start;">
+                    <img src="https://api.dicebear.com/7.x/initials/svg?seed=Sunshine&backgroundColor=ffedd5" alt="logo" class="logo">
+                    <div style="display: flex; gap: 8px;">
+                        <span style="display: inline-flex; align-items: center; gap: 4px; padding: 6px 10px; background: #FFF0E6; color: #CC6600; border-radius: 999px; font-size: 9px; font-weight: bold; border: 1px solid #FFE8D6;">⭐ 5A级诚信组织</span>
+                        <span style="padding: 6px 10px; background: #E6F2FF; color: #0066CC; border-radius: 999px; font-size: 9px; font-weight: bold; border: 1px solid #D6E8FF;">入驻 856 天</span>
+                    </div>
+                </div>
+
+                <h1 style="font-size: 20px; font-weight: 900; margin-top: 16px; letter-spacing: -0.5px;">美好阳光公益基金会</h1>
+
+                <div style="margin-top: 16px; position: relative;">
+                    <div style="position: absolute; left: -8px; top: 0; width: 4px; height: 100%; background: #FF9900; border-radius: 2px;"></div>
+                    <div style="margin-left: 16px;">
+                        <p style="color: #333; font-size: 14px; font-weight: bold; line-height: 1.6; font-style: italic;">
+                            "专注儿童关爱，已为 12,850 个梦想点亮希望灯火"
+                        </p>
+                    </div>
+                </div>
+
+                <div style="display: flex; flex-wrap: wrap; gap: 8px; margin-top: 20px;">
+                    <span style="font-size: 10px; font-weight: bold; color: #666; background: #FDF8F3; border: 1px solid #F2E8DF; padding: 6px 12px; border-radius: 999px;">偏远山区儿童</span>
+                    <span style="font-size: 10px; font-weight: bold; color: #666; background: #FDF8F3; border: 1px solid #F2E8DF; padding: 6px 12px; border-radius: 999px;">社区空巢老人</span>
+                    <span style="font-size: 10px; font-weight: bold; color: #666; background: #FDF8F3; border: 1px solid #F2E8DF; padding: 6px 12px; border-radius: 999px;">身障自强青年</span>
+                </div>
+
+                <p style="color: #999; font-size: 13px; margin-top: 16px; line-height: 1.6; font-weight: 500;">
+                    我们相信每一份微小的善意都像一缕阳光。通过数字化连接，让大山里的孩子也能拥有照亮未来的光芒。
+                </p>
+
+                <div style="margin-top: 16px; padding-top: 16px; border-top: 1px solid #f0f0f0; display: flex; align-items: center; gap: 24px; font-size: 11px; color: #999;">
+                    <div style="display: flex; align-items: center; gap: 8px;">
+                        📍 广州市天河区数字化公益大厦 12 层
+                    </div>
+                    <div style="display: flex; align-items: center; gap: 6px;">
+                        ✉️ contact@sunshine.org
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Stats Card -->
+        <div style="padding: 0 20px; margin-top: 40px;">
+            <div class="card" style="padding: 32px;">
+                <div style="display: flex; align-items: center; gap: 8px; margin-bottom: 32px;">
+                    <div style="width: 6px; height: 24px; background: #FF9900; border-radius: 3px;"></div>
+                    <h3 style="font-size: 16px; font-weight: 900;">爱心成效数据</h3>
+                </div>
+
+                <div style="display: grid; grid-template-columns: repeat(3, 1fr); gap-y: 40px;">
+                    <div style="text-align: center;">
+                        <p style="font-size: 10px; color: #999; font-weight: bold; margin-bottom: 4px;">派发金额</p>
+                        <p style="font-size: 18px; font-weight: 900; color: #FF9900;">¥1,258,000</p>
+                    </div>
+                    <div style="text-align: center; border-left: 1px solid #f0f0f0; border-right: 1px solid #f0f0f0; padding: 0 8px;">
+                        <p style="font-size: 10px; color: #999; font-weight: bold; margin-bottom: 4px;">发起活动</p>
+                        <p style="font-size: 18px; font-weight: 900;">142</p>
+                    </div>
+                    <div style="text-align: center;">
+                        <p style="font-size: 10px; color: #999; font-weight: bold; margin-bottom: 4px;">合作商家数</p>
+                        <p style="font-size: 18px; font-weight: 900;">86</p>
+                    </div>
+                </div>
+
+                <div style="margin-top: 32px; display: flex; gap: 12px;">
+                    <div style="flex: 1; background: rgba(255, 153, 0, 0.1); border-radius: 16px; padding: 12px; text-align: center;">
+                        <span style="font-size: 9px; font-weight: bold; color: rgba(255, 153, 0, 0.7); display: block; margin-bottom: 4px;">暖冬关爱活动</span>
+                        <span style="font-size: 14px; font-weight: 900; color: #FF9900;">12 场</span>
+                    </div>
+                    <div style="flex: 1; background: rgba(255, 153, 0, 0.1); border-radius: 16px; padding: 12px; text-align: center;">
+                        <span style="font-size: 9px; font-weight: bold; color: rgba(255, 153, 0, 0.7); display: block; margin-bottom: 4px;">商业向善活动</span>
+                        <span style="font-size: 14px; font-weight: 900; color: #FF9900;">8 场</span>
+                    </div>
+                </div>
+
+                <div style="margin-top: 32px; height: 160px; width: 100%; background: #FAFAFA; border-radius: 24px; border: 1px solid #f0f0f0; display: flex; flex-direction: column; align-items: center; justify-content: center; text-align: center; position: relative;">
+                    <div style="position: absolute; top: 16px; left: 16px; font-size: 11px; font-weight: bold; color: #333;">
+                        🌍 覆盖地域：跨越 12 省 35 城
+                    </div>
+                    <div style="opacity: 0.1; font-size: 80px;">📍</div>
+                    <p style="position: absolute; font-size: 10px; color: #66B2FF; font-style: italic;">可视化图示：全国地图分布热力...</p>
+                </div>
+            </div>
+        </div>
+
+        <!-- Tabs -->
+        <div style="position: sticky; top: 0; background: rgba(255, 251, 247, 0.8); backdrop-filter: blur(12px); z-index: 30; margin-top: 48px; padding: 0 28px; display: flex; gap: 32px; border-bottom: 1px solid rgba(0, 0, 0, 0.05);">
+            <button class="tab-button active" onclick="switchTab('activities')">发起的活动</button>
+            <button class="tab-button" onclick="switchTab('donors')">合作捐赠商家</button>
+            <button class="tab-button" onclick="switchTab('comments')">用户留言</button>
+        </div>
+
+        <!-- Content -->
+        <div style="padding: 0 20px;">
+            <!-- Activities Tab -->
+            <div id="activities-tab" class="tab-content">
+                <div class="activity-card">
+                    <img src="https://images.unsplash.com/photo-1509099836639-18ba1795216d?auto=format&fit=crop&q=80&w=400" alt="activity" class="activity-image">
+                    <div style="position: absolute; top: 16px; left: 16px; display: flex; gap: 8px; flex-wrap: wrap;">
+                        <span style="background: #FF9900; color: white; font-size: 10px; padding: 4px 12px; border-radius: 999px; font-weight: bold; box-shadow: 0 4px 8px rgba(0, 0, 0, 0.2);">进行中</span>
+                        <span style="background: rgba(0, 0, 0, 0.3); backdrop-filter: blur(8px); color: white; font-size: 10px; padding: 4px 12px; border-radius: 999px; font-weight: bold;">暖冬关爱</span>
+                    </div>
+                    <div class="activity-content">
+                        <h4 style="font-weight: bold; margin-bottom: 16px; line-height: 1.5; font-size: 15px;">2025暖冬行动：为山区孩子送去第一件羽绒服</h4>
+                        <div style="display: flex; gap: 8px; flex-wrap: wrap; margin-bottom: 12px;">
+                            <span style="font-size: 10px; color: white; background: #FF9900; padding: 6px 12px; border-radius: 6px; font-weight: bold;">社区融入</span>
+                        </div>
+                        <button onclick="viewActivityDetail(1)" style="width: 100%; border: none; background: #FF9900; color: white; padding: 10px; border-radius: 6px; font-weight: bold; cursor: pointer; font-size: 12px;">查看详情</button>
+                    </div>
+                </div>
+
+                <div class="activity-card" style="position: relative;">
+                    <img src="https://images.unsplash.com/photo-1581579438747-104c53d7fbc4?auto=format&fit=crop&q=80&w=400" alt="activity" class="activity-image">
+                    <div style="position: absolute; top: 16px; left: 16px; display: flex; gap: 8px; flex-wrap: wrap;">
+                        <span style="background: #FFB84D; color: white; font-size: 10px; padding: 4px 12px; border-radius: 999px; font-weight: bold; box-shadow: 0 4px 8px rgba(0, 0, 0, 0.2);">暂停中</span>
+                        <span style="background: rgba(0, 0, 0, 0.3); backdrop-filter: blur(8px); color: white; font-size: 10px; padding: 4px 12px; border-radius: 999px; font-weight: bold;">老人关爱</span>
+                    </div>
+                    <div class="activity-content">
+                        <h4 style="font-weight: bold; margin-bottom: 16px; line-height: 1.5; font-size: 15px;">暖心助餐：让空巢老人不再'孤独就餐'</h4>
+                        <div style="display: flex; gap: 8px; flex-wrap: wrap; margin-bottom: 12px;">
+                            <span style="font-size: 10px; color: white; background: #FF9900; padding: 6px 12px; border-radius: 6px; font-weight: bold;">社区融入</span>
+                        </div>
+                        <button onclick="viewActivityDetail(2)" style="width: 100%; border: none; background: #FF9900; color: white; padding: 10px; border-radius: 6px; font-weight: bold; cursor: pointer; font-size: 12px;">查看详情</button>
+                    </div>
+                </div>
+
+                <div class="activity-card" style="position: relative;">
+                    <img src="https://images.unsplash.com/photo-1497633762265-9d179a990aa6?auto=format&fit=crop&q=80&w=400" alt="activity" class="activity-image">
+                    <div style="position: absolute; top: 16px; left: 16px; display: flex; gap: 8px; flex-wrap: wrap;">
+                        <span style="background: #999; color: white; font-size: 10px; padding: 4px 12px; border-radius: 999px; font-weight: bold;">已结束</span>
+                        <span style="background: rgba(0, 0, 0, 0.3); backdrop-filter: blur(8px); color: white; font-size: 10px; padding: 4px 12px; border-radius: 999px; font-weight: bold;">儿童关爱</span>
+                    </div>
+                    <div class="activity-content">
+                        <h4 style="font-weight: bold; margin-bottom: 16px; line-height: 1.5; font-size: 15px;">'童'行万里：数字化教室援建计划</h4>
+                        <div style="display: flex; gap: 8px; flex-wrap: wrap; margin-bottom: 12px;">
+                            <span style="font-size: 10px; color: white; background: #FF9900; padding: 6px 12px; border-radius: 6px; font-weight: bold;">社区融入</span>
+                        </div>
+                        <button onclick="viewActivityDetail(3)" style="width: 100%; border: none; background: #FF9900; color: white; padding: 10px; border-radius: 6px; font-weight: bold; cursor: pointer; font-size: 12px;">查看详情</button>
+                    </div>
+                </div>
+
+                <div style="text-align: center; padding-top: 24px; padding-bottom: 40px;">
+                    <button onclick="viewAllActivities()" style="border: 2px solid #FFE8D6; background: white; padding: 12px 32px; border-radius: 999px; font-size: 12px; font-weight: bold; color: #FF9900; cursor: pointer; transition: all 0.3s;">
+                        查看更多活动 ⬇️
+                    </button>
+                </div>
+            </div>
+
+            <!-- Donors Tab -->
+            <div id="donors-tab" class="tab-content" style="display: none;">
+                <!-- Apply for Merchant Partnership Section -->
+                <div class="card" style="margin-bottom: 24px; background: linear-gradient(135deg, #FFF5EB 0%, #FFF0E6 100%); border: 2px solid #FFE8D6;">
+                    <div style="display: flex; align-items: flex-start; gap: 12px;">
+                        <div style="font-size: 20px; margin-top: 4px;">🤝</div>
+                        <div style="flex: 1;">
+                            <h4 style="font-size: 14px; font-weight: 900; color: #333; margin-bottom: 4px;">申请捐赠商家合作</h4>
+                            <p style="font-size: 12px; color: #666; line-height: 1.5; margin-bottom: 12px;">本入口仅面向有意向参与公益共建的商家/企业</p>
+                            <p style="font-size: 11px; color: #999; margin-bottom: 16px;">B2B 撮合入口，引导商家与机构建立联系</p>
+                            <button onclick="openMerchantModal()" style="width: 100%; background: linear-gradient(135deg, #FF9900, #FF8800); color: white; border: none; border-radius: 20px; padding: 12px 16px; font-weight: bold; font-size: 13px; cursor: pointer; transition: all 0.3s; box-shadow: 0 8px 16px rgba(255, 153, 0, 0.3);">
+                                我是商家，加入共建
+                            </button>
+                        </div>
+                    </div>
+                </div>
+
+                <div style="margin: 16px 0; color: #ddd; text-align: center; font-size: 12px;">或浏览已合作商家</div>
+
+                <div class="donor-card">
+                    <div style="display: flex; align-items: center;">
+                        <div class="donor-logo">
+                            <img src="https://api.dicebear.com/7.x/initials/svg?seed=Lalamove" style="width: 40px; height: 40px; object-contain;">
+                        </div>
+                        <div>
+                            <h4 style="font-size: 14px; font-weight: 900;">货拉拉公益</h4>
+                            <p style="font-size: 10px; color: #999; margin-top: 4px; font-style: italic;">最近捐赠：3天前</p>
+                        </div>
+                    </div>
+                    <div style="text-align: right;">
+                        <p style="font-size: 12px; font-weight: 900; color: #FF9900;">¥20.5w</p>
+                        <p style="font-size: 9px; color: #ccc; font-weight: bold; margin-top: 4px;">12次资助 / 2400人次</p>
+                    </div>
+                </div>
+
+                <div class="donor-card">
+                    <div style="display: flex; align-items: center;">
+                        <div class="donor-logo">
+                            <img src="https://api.dicebear.com/7.x/initials/svg?seed=McD" style="width: 40px; height: 40px; object-contain;">
+                        </div>
+                        <div>
+                            <h4 style="font-size: 14px; font-weight: 900;">麦当劳叔叔之家</h4>
+                            <p style="font-size: 10px; color: #999; margin-top: 4px; font-style: italic;">最近捐赠：1周前</p>
+                        </div>
+                    </div>
+                    <div style="text-align: right;">
+                        <p style="font-size: 12px; font-weight: 900; color: #FF9900;">¥15.0w</p>
+                        <p style="font-size: 9px; color: #ccc; font-weight: bold; margin-top: 4px;">8次资助 / 1500人次</p>
+                    </div>
+                </div>
+
+                <div class="donor-card">
+                    <div style="display: flex; align-items: center;">
+                        <div class="donor-logo">
+                            <img src="https://api.dicebear.com/7.x/initials/svg?seed=SF" style="width: 40px; height: 40px; object-contain;">
+                        </div>
+                        <div>
+                            <h4 style="font-size: 14px; font-weight: 900;">顺丰莲花行动</h4>
+                            <p style="font-size: 10px; color: #999; margin-top: 4px; font-style: italic;">最近捐赠：2周前</p>
+                        </div>
+                    </div>
+                    <div style="text-align: right;">
+                        <p style="font-size: 12px; font-weight: 900; color: #FF9900;">¥52.8w</p>
+                        <p style="font-size: 9px; color: #ccc; font-weight: bold; margin-top: 4px;">24次资助 / 5200人次</p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Comments Tab -->
+            <div id="comments-tab" class="tab-content" style="display: none;">
+                <div class="comment-card">
+                    <div style="display: flex; justify-content: space-between; margin-bottom: 16px; align-items: center;">
+                        <div style="display: flex; align-items: center; gap: 12px;">
+                            <div style="width: 32px; height: 32px; border-radius: 50%; background: linear-gradient(135deg, #FF9900, #FF6600); display: flex; align-items: center; justify-content: center; color: white; font-size: 12px; font-weight: bold;">夏</div>
+                            <span style="font-size: 12px; font-weight: bold;">志愿者·小夏</span>
+                        </div>
+                        <span style="font-size: 10px; color: #999;">2026-02-04</span>
+                    </div>
+                    <p style="font-size: 14px; color: #666; line-height: 1.6;">"看到小阿布拆开包裹时的眼神，我瞬间明白了公益的意义。那不是施舍，是生命的回响。"</p>
+                    <div style="margin-top: 20px; padding-top: 16px; border-top: 1px dashed #e0e0e0;">
+                        <span style="font-size: 10px; color: #FF9900; background: #FFF0E6; padding: 4px 12px; border-radius: 999px; font-weight: bold; font-style: italic;">精选温暖回响</span>
+                    </div>
+                </div>
+
+                <div class="comment-card">
+                    <div style="display: flex; justify-content: space-between; margin-bottom: 16px; align-items: center;">
+                        <div style="display: flex; align-items: center; gap: 12px;">
+                            <div style="width: 32px; height: 32px; border-radius: 50%; background: linear-gradient(135deg, #FF6600, #FF3366); display: flex; align-items: center; justify-content: center; color: white; font-size: 12px; font-weight: bold;">奶</div>
+                            <span style="font-size: 12px; font-weight: bold;">受助人·张奶奶</span>
+                        </div>
+                        <span style="font-size: 10px; color: #999;">2026-01-28</span>
+                    </div>
+                    <p style="font-size: 14px; color: #666; line-height: 1.6;">"谢谢这些后生仔，送来的热饭很软，心里更暖。我这老太婆也感受到了被惦记的滋味。"</p>
+                    <div style="margin-top: 20px; padding-top: 16px; border-top: 1px dashed #e0e0e0;">
+                        <span style="font-size: 10px; color: #FF9900; background: #FFF0E6; padding: 4px 12px; border-radius: 999px; font-weight: bold; font-style: italic;">精选温暖回响</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+
+
+    <!-- Apply Modal (Donor) -->
+    <div id="apply-modal" class="modal">
+        <div class="modal-content">
+            <div class="modal-divider"></div>
+            <div id="modal-form">
+                <div class="modal-header">
+                    <h3 style="font-size: 24px; font-weight: 900; margin-bottom: 12px;">建立资助联络</h3>
+                </div>
+                <p style="color: #999; font-size: 14px; line-height: 1.6; margin-bottom: 32px;">申请后，机构负责人将通过平台联系您，探讨捐赠合作细节。</p>
+
+                <div class="form-group">
+                    <label class="form-label">企业/资助方名称</label>
+                    <input type="text" id="company-input" class="form-input" placeholder="请输入企业全称">
+                </div>
+
+                <div class="form-group">
+                    <label class="form-label">联系人 & 电话</label>
+                    <input type="tel" id="contact-input" class="form-input" placeholder="负责人姓名及号码">
+                </div>
+
+                <div class="modal-buttons">
+                    <button class="cancel" onclick="closeApplyModal()">取消</button>
+                    <button class="submit" onclick="submitApply()">提交申请意向</button>
+                </div>
+            </div>
+
+            <div id="modal-success" style="display: none; text-align: center;">
+                <div class="success-icon">✓</div>
+                <h3 style="font-size: 20px; font-weight: 900; color: #333;">申请已提交</h3>
+                <p style="color: #999; font-size: 14px; margin-top: 8px;">感谢您的申请，我们将尽快与您联系</p>
+            </div>
+        </div>
+    </div>
+
+    <!-- Merchant Modal -->
+    <div id="merchant-modal" class="modal">
+        <div class="modal-content">
+            <div class="modal-divider"></div>
+            <div id="merchant-modal-form">
+                <div class="modal-header">
+                    <h3 style="font-size: 24px; font-weight: 900; margin-bottom: 12px;">建立商家合作</h3>
+                </div>
+                <p style="color: #999; font-size: 14px; line-height: 1.6; margin-bottom: 32px;">申请后，机构负责人将通过平台联系您，探讨共建合作细节。</p>
+
+                <div class="form-group">
+                    <label class="form-label">企业/商户名称</label>
+                    <input type="text" id="merchant-company-input" class="form-input" placeholder="请输入企业/商户名称">
+                </div>
+
+                <div class="form-group">
+                    <label class="form-label">联系人</label>
+                    <input type="text" id="merchant-name-input" class="form-input" placeholder="负责人姓名">
+                </div>
+
+                <div class="form-group">
+                    <label class="form-label">联系电话</label>
+                    <input type="tel" id="merchant-phone-input" class="form-input" placeholder="联系电话">
+                </div>
+
+                <div class="form-group">
+                    <label class="form-label">倾向共建方式</label>
+                    <div style="display: flex; flex-direction: column; gap: 10px;">
+                        <label style="display: flex; align-items: center; gap: 8px; padding: 8px; background: #f5f5f5; border-radius: 8px; cursor: pointer; font-size: 13px;">
+                            <input type="checkbox" name="cooperation-type" value="product" style="width: 16px; height: 16px; cursor: pointer;"> 捐赠物资
+                        </label>
+                        <label style="display: flex; align-items: center; gap: 8px; padding: 8px; background: #f5f5f5; border-radius: 8px; cursor: pointer; font-size: 13px;">
+                            <input type="checkbox" name="cooperation-type" value="service" style="width: 16px; height: 16px; cursor: pointer;"> 提供服务
+                        </label>
+                        <label style="display: flex; align-items: center; gap: 8px; padding: 8px; background: #f5f5f5; border-radius: 8px; cursor: pointer; font-size: 13px;">
+                            <input type="checkbox" name="cooperation-type" value="fund" style="width: 16px; height: 16px; cursor: pointer;"> 资金资助
+                        </label>
+                    </div>
+                </div>
+
+                <div class="modal-buttons">
+                    <button class="cancel" onclick="closeMerchantModal()">取消</button>
+                    <button class="submit" onclick="submitMerchant()">提交申请意向</button>
+                </div>
+            </div>
+
+            <div id="merchant-modal-success" style="display: none; text-align: center;">
+                <div class="success-icon">✓</div>
+                <h3 style="font-size: 20px; font-weight: 900; color: #333;">意向已送达</h3>
+                <p style="color: #999; font-size: 14px; margin-top: 8px;">机构负责人将尽快与您取得联系</p>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        function shareInstitution() {
+            const text = `美好阳光公益基金会\n专注儿童关爱，已为 12,850 个梦想点亮希望灯火\n派发金额：¥1,258,000`;
+            
+            if (navigator.share) {
+                navigator.share({
+                    title: '美好阳光公益基金会',
+                    text: text,
+                    url: window.location.href
+                });
+            } else {
+                alert(text);
+            }
+        }
+
+        function viewActivityDetail(activityId) {
+            alert(`跳转至活动 ${activityId} 详情页`);
+            // 实际应用中可以导航到: /activity/${activityId}
+        }
+
+        function viewAllActivities() {
+            alert('跳转至本机构全量活动页');
+            // 实际应用中可以导航到: /activities
+        }
+
+        function switchTab(tab) {
+            // Hide all tabs
+            document.getElementById('activities-tab').style.display = 'none';
+            document.getElementById('donors-tab').style.display = 'none';
+            document.getElementById('comments-tab').style.display = 'none';
+
+            // Remove active class
+            document.querySelectorAll('.tab-button').forEach(btn => btn.classList.remove('active'));
+
+            // Show selected tab and activate button
+            document.getElementById(tab + '-tab').style.display = 'block';
+            event.target.classList.add('active');
+        }
+
+        function openApplyModal() {
+            document.getElementById('apply-modal').classList.add('show');
+        }
+
+        function closeApplyModal() {
+            document.getElementById('apply-modal').classList.remove('show');
+            document.getElementById('modal-form').style.display = 'block';
+            document.getElementById('modal-success').style.display = 'none';
+            document.getElementById('company-input').value = '';
+            document.getElementById('contact-input').value = '';
+        }
+
+        function submitApply() {
+            const company = document.getElementById('company-input').value.trim();
+            const contact = document.getElementById('contact-input').value.trim();
+
+            if (!company || !contact) {
+                alert('请填写完整信息');
+                return;
+            }
+
+            document.getElementById('modal-form').style.display = 'none';
+            document.getElementById('modal-success').style.display = 'block';
+
+            setTimeout(() => {
+                closeApplyModal();
+            }, 2000);
+        }
+
+        function openMerchantModal() {
+            document.getElementById('merchant-modal').classList.add('show');
+        }
+
+        function closeMerchantModal() {
+            document.getElementById('merchant-modal').classList.remove('show');
+            document.getElementById('merchant-modal-form').style.display = 'block';
+            document.getElementById('merchant-modal-success').style.display = 'none';
+            document.getElementById('merchant-company-input').value = '';
+            document.getElementById('merchant-name-input').value = '';
+            document.getElementById('merchant-phone-input').value = '';
+            document.querySelectorAll('input[name="cooperation-type"]').forEach(cb => cb.checked = false);
+        }
+
+        function submitMerchant() {
+            const company = document.getElementById('merchant-company-input').value.trim();
+            const name = document.getElementById('merchant-name-input').value.trim();
+            const phone = document.getElementById('merchant-phone-input').value.trim();
+            const cooperationTypes = Array.from(document.querySelectorAll('input[name="cooperation-type"]:checked')).map(cb => cb.value);
+
+            if (!company || !name || !phone) {
+                alert('请填写完整信息');
+                return;
+            }
+
+            if (cooperationTypes.length === 0) {
+                alert('请至少选择一种共建方式');
+                return;
+            }
+
+            console.log('商家申请信息:', {
+                company,
+                name,
+                phone,
+                cooperationTypes
+            });
+
+            document.getElementById('merchant-modal-form').style.display = 'none';
+            document.getElementById('merchant-modal-success').style.display = 'block';
+
+            setTimeout(() => {
+                closeMerchantModal();
+            }, 2000);
+        }
+    </script>
+</body>
+</html>
